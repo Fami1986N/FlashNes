@@ -4,8 +4,6 @@ Outil en ligne de commande pour utiliser sous Linux le **Flashkit for Classic NE
 
 Un seul script Python 3, sans dépendance.
 
-> **État : expérimental.** L'identification et la lecture des informations de la cartouche fonctionnent sur le vrai matériel. L'effacement et l'écriture n'ont été testés que sur un boîtier simulé.
-
 ## Matériel
 
 | | |
@@ -43,7 +41,11 @@ python3 nesflash.py extract-boot nes_flash_20250304.exe
 
 Cette commande crée `boot.bin` à côté du script. Elle n'exécute pas le `.exe` et n'est à lancer qu'une fois. Seule la commande `flash` utilise ce fichier.
 
-### 3. Autoriser l'accès au boîtier
+### 3. Autoriser l'accès au boîtier (si nécessaire)
+
+Branchez le boîtier et lancez `python3 nesflash.py detect`. S'il est reconnu, passez cette étape.
+
+Si vous obtenez « accès refusé », votre utilisateur n'a pas le droit d'ouvrir le port série. C'est le cas par défaut sur Bazzite, où le port est réservé à `root` et au groupe `dialout`. Ajoutez cette règle udev :
 
 ```bash
 echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5751", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-nes-flashkit.rules
@@ -56,6 +58,7 @@ Débranchez puis rebranchez le boîtier.
 
 | Commande | Effet |
 |---|---|
+| `python3 nesflash.py extract-boot nes_flash_20250304.exe` | Crée `boot.bin`, nécessaire à `flash` (une seule fois, boîtier non requis) |
 | `python3 nesflash.py detect` | Teste la communication avec le boîtier |
 | `python3 nesflash.py info` | Affiche le titre, le mapper et les tailles |
 | `python3 nesflash.py dump sortie.nes` | Copie la cartouche dans un fichier |
