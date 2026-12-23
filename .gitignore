@@ -1,0 +1,10 @@
+# Code du fabricant : ne pas publier
+boot.bin
+*.exe
+
+# ROM et sauvegardes
+*.nes
+*.sav
+*.srm
+
+__pycache__/
